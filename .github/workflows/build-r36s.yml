@@ -1,3 +1,4 @@
+name: Build Sonic Mania Plus R36S
 on:
   workflow_dispatch:
 
@@ -22,15 +23,13 @@ jobs:
         run: |
           cmake -B build -DCMAKE_BUILD_TYPE=Release -DRETRO_SUBSYSTEM=SDL2 -DRETRO_MOD_LOADER=ON -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++" -DCMAKE_SHARED_LINKER_FLAGS="-static-libgcc -static-libstdc++"
           cmake --build build --parallel
+          mkdir -p release
+          find build -name "RSDKv5*" -type f -exec cp {} release/sonicmania \;
+          find build -name "*Game.so" -type f -exec cp {} release/Game.so \;
+          ls -lh release/
 
       - name: Upload R36S files
         uses: actions/upload-artifact@v4
         with:
-          name: SonicMania-R36S-Plus
-          path: |
-            build/**/RSDKv5*
-            build/RSDKv5*
-            build/**/Game.so
-            build/Game.so
-            build/**/libGame.so
-            build/libGame.so
+          name: SonicMania-R36S-Plus-2004
+          path: release/*
