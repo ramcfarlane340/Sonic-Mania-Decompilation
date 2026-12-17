@@ -4,17 +4,20 @@ on:
 
 jobs:
   build-arm64:
-    runs-on: ubuntu-22.04-arm
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: ubuntu:20.04
     steps:
+      - name: Install build tools & dependencies
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y git cmake build-essential libsdl2-dev libglfw3-dev libglew-dev libtheora-dev libogg-dev libvorbis-dev ca-certificates
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           submodules: recursive
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake build-essential libsdl2-dev libglfw3-dev libglew-dev libtheora-dev libogg-dev libvorbis-dev
 
       - name: Configure and Build
         run: |
