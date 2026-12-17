@@ -1,1 +1,32 @@
+name: Build Sonic Mania Plus R36S
+on:
+  workflow_dispatch:
 
+jobs:
+  build-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential libsdl2-dev libglfw3-dev libglew-dev libtheora-dev libogg-dev libvorbis-dev
+
+      - name: Configure and Build
+        run: |
+          cmake -B build --fresh -DCMAKE_BUILD_TYPE=Release -DRETRO_SUBSYSTEM=SDL2 -DRETRO_MOD_LOADER=ON
+          cmake --build build --parallel
+
+      - name: Upload R36S files
+        uses: actions/upload-artifact@v4
+        with:
+          name: SonicMania-R36S-Plus
+          path: |
+            build/**/RSDKv5*
+            build/RSDKv5*
+            build/**/Game.so
+            build/Game.so
